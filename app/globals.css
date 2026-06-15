@@ -1,26 +1,146 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-surface: #060e20;
+  --color-surface-container-low: #091328;
+  --color-surface-container: #0f1930;
+  --color-surface-container-high: #141f38;
+  --color-surface-bright: #1f2b49;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-primary: #a3a6ff;
+  --color-primary-dim: #6063ee;
+  --color-secondary: #a28efc;
+  --color-tertiary: #ffa5d9;
+
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-error: #ff6e84;
+  --color-info: #60a5fa;
+
+  --color-text-primary: #dee5ff;
+  --color-text-secondary: #a3aac4;
+  --color-text-tertiary: #6d758c;
+
+  --color-border: #40485d;
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .ghost-border {
+    border: 1px solid color-mix(in srgb, var(--color-border) 15%, transparent);
+  }
+
+  .card-base {
+    border-radius: 0.5rem;
+    background: var(--color-surface-container-high);
+    border: 1px solid color-mix(in srgb, var(--color-border) 15%, transparent);
+    padding: 1rem;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    background: linear-gradient(to right, var(--color-primary), var(--color-primary-dim));
+    color: var(--color-surface);
+    padding: 0.5rem 1rem;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 10px 25px -5px color-mix(in srgb, var(--color-primary) 40%, transparent);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    background: var(--color-surface-container-high);
+    color: var(--color-text-primary);
+    padding: 0.5rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--color-border) 15%, transparent);
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover {
+    background: color-mix(in srgb, var(--color-surface-container-high) 80%, white 5%);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    background: transparent;
+    color: var(--color-text-primary);
+    padding: 0.5rem 1rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-ghost:hover {
+    background: color-mix(in srgb, var(--color-surface-container-high) 40%, transparent);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    background: transparent;
+    color: var(--color-text-primary);
+    padding: 0.5rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--color-border) 30%, transparent);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover {
+    background: color-mix(in srgb, var(--color-surface-container-high) 20%, transparent);
+  }
+
+  .input-base {
+    width: 100%;
+    border-radius: 0.5rem;
+    background: var(--color-surface-container-high);
+    border: 1px solid color-mix(in srgb, var(--color-border) 15%, transparent);
+    padding: 0.5rem 0.75rem;
+    color: var(--color-text-primary);
+  }
+
+  .input-base::placeholder {
+    color: var(--color-text-tertiary);
+  }
+
+  .input-base:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 50%, transparent);
+  }
 }
